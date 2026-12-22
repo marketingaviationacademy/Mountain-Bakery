@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-aviation-red: #e5261f;
+  --color-aviation-red-hover: #c91e18;
+  --color-aviation-slate: #455259;
+  --color-aviation-charcoal: #1e262b;
+  --color-visited-bg: #eff8f2;
+  --color-visited-border: #a7d5b7;
+  --color-visited-green: #1b5e3a;
+  --color-visited-green-hover: #154b2e;
+  --color-visited-heading: #14432a;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #ffffff;
+    color: #1e262b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes gatewayFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes visitedTickScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes visitedLabelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stepButtonPress {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.968);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes step2AttentionButton {
+  0%,
+  100% {
+    box-shadow: 0 2px 6px rgba(229, 38, 31, 0.18), 0 0 0 0 rgba(229, 38, 31, 0.3);
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    box-shadow: 0 8px 20px rgba(229, 38, 31, 0.24), 0 0 0 8px rgba(229, 38, 31, 0);
+    transform: translateY(-1px) scale(1.012);
+  }
+  75% {
+    box-shadow: 0 2px 6px rgba(229, 38, 31, 0.18), 0 0 0 0 rgba(229, 38, 31, 0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes step2AttentionCard {
+  0%,
+  100% {
+    border-color: rgba(226, 230, 233, 1);
+    box-shadow: 0 4px 20px rgba(30, 38, 43, 0.045);
+  }
+  45% {
+    border-color: rgba(229, 38, 31, 0.38);
+    box-shadow: 0 10px 28px rgba(229, 38, 31, 0.09);
+  }
+  75% {
+    border-color: rgba(226, 230, 233, 1);
+    box-shadow: 0 4px 20px rgba(30, 38, 43, 0.045);
+  }
+}
+
+.gateway-fade-in {
+  animation: gatewayFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-enter-1 {
+  animation: cardEntrance 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.card-enter-2 {
+  animation: cardEntrance 700ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.visited-tick-in {
+  animation: visitedTickScaleIn 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.visited-label-in {
+  animation: visitedLabelFadeIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.btn-press-anim {
+  animation: stepButtonPress 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step2-attention-button {
+  animation: step2AttentionButton 3.2s cubic-bezier(0.4, 0, 0.2, 1) 450ms infinite;
+}
+
+.step2-attention-card {
+  animation: step2AttentionCard 3.2s cubic-bezier(0.4, 0, 0.2, 1) 450ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gateway-fade-in,
+  .card-enter-1,
+  .card-enter-2,
+  .visited-tick-in,
+  .visited-label-in,
+  .btn-press-anim,
+  .step2-attention-button,
+  .step2-attention-card {
+    animation: none !important;
+  }
+
+  .step2-attention-button {
+    box-shadow: 0 0 0 2px rgba(229, 38, 31, 0.32);
+  }
+
+  .step2-attention-card {
+    border-color: rgba(229, 38, 31, 0.42);
+  }
+}

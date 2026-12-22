@@ -1,0 +1,6 @@
+{
+  "name": "Airways Aviation Academy – Student Gateway",
+  "description": "Two-step interactive student gateway for Airways Aviation Academy candidates to explore the academy website and complete student registration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
